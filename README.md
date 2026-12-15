@@ -35,8 +35,9 @@ the lakehouse the later repositories use: Garage as the S3 store, an Iceberg RES
 `pyspark-on-sail` goes back to daily files and starts PySpark from the beginning, on Sail
 alone: the DataFrame API and window functions on the shop's clicks, checked against SQL.
 `pyspark-to-garage` puts the same client on two engines and follows every file a write leaves
-in Garage, with Apache Polaris as the catalog. `pyspark-joins-and-skew` stays with PySpark on Spark 4 and reads how it runs a join,
-from the plans and the event log, down to one overloaded task. `pyspark-iceberg-maintenance`
+in Garage, with Apache Polaris as the catalog. `pyspark-joins-and-skew` stays with PySpark
+on Spark 4 and reads how it runs a join, from the plans and the event log, down to one
+overloaded task. `pyspark-iceberg-maintenance`
 loads the files into bronze and silver on the same kind of stack as `pyspark-to-garage`, keeps
 the tables healthy, and shows how their layout decides what a query reads.
 
