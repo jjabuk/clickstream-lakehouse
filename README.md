@@ -15,9 +15,10 @@ change).
 | 1 | [clickstream-gen](https://github.com/jjabuk/clickstream-gen) | The shop's data, one day at a time, dirty on purpose | Python, DuckDB |
 | 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB |
 | 3 | [kafka-to-iceberg](https://github.com/jjabuk/kafka-to-iceberg) | A stream and a change log into Iceberg with Kafka Connect, each message once | Kafka, Schema Registry, Kafka Connect, Debezium, Iceberg Sink |
-| 4 | [pyspark-to-garage](https://github.com/jjabuk/pyspark-to-garage) | One PySpark client on Sail and on Spark 4, the same answers; what a write leaves in Garage, as Parquet files and as an Iceberg table both engines share | PySpark, Sail, Spark 4, Iceberg, Polaris, Garage, DuckDB |
-| 5 | [pyspark-joins-and-skew](https://github.com/jjabuk/pyspark-joins-and-skew) | How Spark joins the clicks with the products, broadcast or sort-merge; the skew bots cause, found in Spark's event log and fixed four ways; exercises with checked answers | PySpark, Spark 4, DuckDB |
-| 6 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
+| 4 | [pyspark-on-sail](https://github.com/jjabuk/pyspark-on-sail) | The clickstream cleaned and sessionized in the PySpark DataFrame API: duplicates, late events, bots, sessions, a closed funnel and identity stitching, each checked row for row against the same SQL | PySpark on Sail, DuckDB, polars |
+| 5 | [pyspark-to-garage](https://github.com/jjabuk/pyspark-to-garage) | One PySpark client on Sail and on Spark 4, the same answers; what a write leaves in Garage, as Parquet files and as an Iceberg table both engines share | PySpark, Sail, Spark 4, Iceberg, Polaris, Garage, DuckDB |
+| 6 | [pyspark-joins-and-skew](https://github.com/jjabuk/pyspark-joins-and-skew) | How Spark joins the clicks with the products, broadcast or sort-merge; the skew bots cause, found in Spark's event log and fixed four ways; exercises with checked answers | PySpark, Spark 4, DuckDB |
+| 7 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
 
 Coming next:
 
@@ -31,9 +32,10 @@ Coming next:
 Take them in order. `clickstream-gen` explains the data and its dirt. `iceberg-wap` introduces
 the lakehouse the later repositories use: Garage as the S3 store, an Iceberg REST catalog
 (Lakekeeper). `kafka-to-iceberg` replaces the daily file with Kafka.
-`pyspark-to-garage` goes back to daily files and starts PySpark from the beginning: one
-client on two engines, and every file a write leaves in Garage, with Apache Polaris as the
-catalog. `pyspark-joins-and-skew` stays with PySpark on Spark 4 and reads how it runs a join,
+`pyspark-on-sail` goes back to daily files and starts PySpark from the beginning, on Sail
+alone: the DataFrame API and window functions on the shop's clicks, checked against SQL.
+`pyspark-to-garage` puts the same client on two engines and follows every file a write leaves
+in Garage, with Apache Polaris as the catalog. `pyspark-joins-and-skew` stays with PySpark on Spark 4 and reads how it runs a join,
 from the plans and the event log, down to one overloaded task. `pyspark-iceberg-maintenance`
 loads the files into bronze and silver on the same kind of stack as `pyspark-to-garage`, keeps
 the tables healthy, and shows how their layout decides what a query reads.
