@@ -16,7 +16,8 @@ change).
 | 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB |
 | 3 | [kafka-to-iceberg](https://github.com/jjabuk/kafka-to-iceberg) | A stream and a change log into Iceberg with Kafka Connect, each message once | Kafka, Schema Registry, Kafka Connect, Debezium, Iceberg Sink |
 | 4 | [pyspark-to-garage](https://github.com/jjabuk/pyspark-to-garage) | One PySpark client on Sail and on Spark 4, the same answers; what a write leaves in Garage, as Parquet files and as an Iceberg table both engines share | PySpark, Sail, Spark 4, Iceberg, Polaris, Garage, DuckDB |
-| 5 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
+| 5 | [pyspark-joins-and-skew](https://github.com/jjabuk/pyspark-joins-and-skew) | How Spark joins the clicks with the products, broadcast or sort-merge; the skew bots cause, found in Spark's event log and fixed four ways; exercises with checked answers | PySpark, Spark 4, DuckDB |
+| 6 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
 
 Coming next:
 
@@ -32,8 +33,10 @@ the lakehouse the later repositories use: Garage as the S3 store, an Iceberg RES
 (Lakekeeper). `kafka-to-iceberg` replaces the daily file with Kafka.
 `pyspark-to-garage` goes back to daily files and starts PySpark from the beginning: one
 client on two engines, and every file a write leaves in Garage, with Apache Polaris as the
-catalog. `pyspark-iceberg-maintenance` loads the files into bronze and silver on the same kind
-of stack, keeps the tables healthy, and shows how their layout decides what a query reads.
+catalog. `pyspark-joins-and-skew` stays with PySpark on Spark 4 and reads how it runs a join,
+from the plans and the event log, down to one overloaded task. `pyspark-iceberg-maintenance`
+loads the files into bronze and silver on the same kind of stack as `pyspark-to-garage`, keeps
+the tables healthy, and shows how their layout decides what a query reads.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
 its own Docker stack, on ports that do not collide with the others, so they can run side by
