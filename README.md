@@ -15,7 +15,7 @@ change).
 | 1 | [clickstream-gen](https://github.com/jjabuk/clickstream-gen) | The shop's data, one day at a time, dirty on purpose | Python, DuckDB |
 | 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB |
 | 3 | [kafka-to-iceberg](https://github.com/jjabuk/kafka-to-iceberg) | A stream and a change log into Iceberg with Kafka Connect, each message once | Kafka, Schema Registry, Kafka Connect, Debezium, Iceberg Sink |
-| 4 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry | PySpark on Sail, Polaris, Garage, DuckDB |
+| 4 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
 
 Coming next:
 
@@ -29,8 +29,9 @@ Coming next:
 Take them in order. `clickstream-gen` explains the data and its dirt. `iceberg-wap` introduces
 the lakehouse the later repositories use: Garage as the S3 store, an Iceberg REST catalog
 (Lakekeeper). `kafka-to-iceberg` replaces the daily file with Kafka.
-`pyspark-iceberg-maintenance` goes back to daily files, loads them with PySpark, and keeps the
-tables healthy; it uses Apache Polaris as the catalog.
+`pyspark-iceberg-maintenance` goes back to daily files, loads them with PySpark, keeps the
+tables healthy, and shows how their layout decides what a query reads; it uses Apache Polaris
+as the catalog.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
 its own Docker stack, on ports that do not collide with the others, so they can run side by
