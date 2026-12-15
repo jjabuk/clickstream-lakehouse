@@ -1,0 +1,34 @@
+# clickstream-lakehouse
+
+A set of small repositories that build a lakehouse for one web shop's data, one technique per
+repository. Each one runs locally from its Makefile, documents itself in marimo notebooks whose
+every claim is an `assert`, and has tests; the ones with a Docker stack also test against it.
+
+All of them use the same shop: its clickstream, users, orders and order status changes come
+from one generator, with the dirt real sources have (duplicates, late events, bots, a schema
+change).
+
+## The repositories
+
+| # | Repository | What it shows | Stack |
+|---|---|---|---|
+| 1 | [clickstream-gen](https://github.com/jjabuk/clickstream-gen) | The shop's data, one day at a time, dirty on purpose | Python, DuckDB |
+| 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB |
+| 3 | [kafka-to-iceberg](https://github.com/jjabuk/kafka-to-iceberg) | A stream and a change log into Iceberg with Kafka Connect, each message once | Kafka, Schema Registry, Kafka Connect, Debezium, Iceberg Sink |
+
+Coming next:
+
+- **Flink streaming**: processing the clickstream on its way, with sessions, watermarks and late
+  events, and Flink CDC.
+- **Clickstream marts**: dbt models from bronze to marts, with tests and SCD2 history, and an
+  Airflow DAG that runs a day.
+
+## Where to start
+
+Take them in order. `clickstream-gen` explains the data and its dirt. `iceberg-wap` introduces
+the lakehouse every later repository uses: Garage as the S3 store, Lakekeeper as the Iceberg
+REST catalog. `kafka-to-iceberg` replaces the daily file with Kafka.
+
+Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
+its own Docker stack, on ports that do not collide with the others, so they can run side by
+side.
