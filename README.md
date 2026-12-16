@@ -23,13 +23,12 @@ change).
 | 9 | [trino-on-iceberg](https://github.com/jjabuk/trino-on-iceberg) | Three engines on one set of Iceberg tables: Sail writes, Trino and DuckDB read and write; the same questions compared exactly, and where the answers differ (integer division, averages of decimals, dialects, time zones) | Trino, PySpark on Sail, DuckDB, Polaris, Garage, Harlequin |
 | 10 | [dbt-automation](https://github.com/jjabuk/dbt-automation) | A dbt project checked the way a team's pipeline would check it: dbt lint, dbt check, unit tests and contracts, a slim build of what a pull request changed deferred to production, and the incremental model replayed day by day against a full rebuild | dbt v2, DuckDB, GitHub Actions, polars |
 | 11 | [dbt-sessions](https://github.com/jjabuk/dbt-sessions) | The sessions, closed funnel, 7-day conversion and weekly returning visitors of the shop as dbt models, with a visitor's cookies stitched to one person; the first week equals pyspark-on-sail's sessions | dbt v2, DuckDB, polars |
+| 12 | [airflow-cosmos](https://github.com/jjabuk/airflow-cosmos) | A daily Airflow 3 DAG over the simulated days: a day landed, audited and published, then dbt built by Cosmos in watcher mode; a backfill, a broken delivery and its recovery, and a deadline on the wall clock | Airflow 3, Cosmos, dbt v2, DuckDB, polars |
 
 Coming next:
 
 - **Flink streaming**: processing the clickstream on its way, with sessions, watermarks and late
   events, and Flink CDC.
-- **Airflow with Cosmos**: the dbt project of `dbt-star-schema` as an Airflow DAG, one day per
-  run, replayed by backfill.
 - **Dashboards and a semantic layer**: Evidence on the star, and the metrics defined once in dbt
   for BI tools such as Looker and Tableau.
 
@@ -52,7 +51,9 @@ lakehouse of `pyspark-iceberg-maintenance` and adds Trino and DuckDB to the same
 check how far the same SQL gives the same answers. `dbt-automation` takes a small dbt project
 through the checks a pipeline runs before a merge, with dbt v2. `dbt-sessions` builds
 pyspark-on-sail's sessions, funnel and identity stitching again, as dbt v2 models, and counts
-returning visitors and conversion by person rather than by cookie.
+returning visitors and conversion by person rather than by cookie. `airflow-cosmos` runs a
+small dbt project from Airflow, one simulated day per run, and replays the history by
+backfill, with a broken delivery on the way.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
 its own Docker stack where it needs one, on ports that do not collide with the others, so they
