@@ -24,6 +24,7 @@ change).
 | 10 | [dbt-automation](https://github.com/jjabuk/dbt-automation) | A dbt project checked the way a team's pipeline would check it: dbt lint, dbt check, unit tests and contracts, a slim build of what a pull request changed deferred to production, and the incremental model replayed day by day against a full rebuild | dbt v2, DuckDB, GitHub Actions, polars |
 | 11 | [dbt-sessions](https://github.com/jjabuk/dbt-sessions) | The sessions, closed funnel, 7-day conversion and weekly returning visitors of the shop as dbt models, with a visitor's cookies stitched to one person; the first week equals pyspark-on-sail's sessions | dbt v2, DuckDB, polars |
 | 12 | [airflow-cosmos](https://github.com/jjabuk/airflow-cosmos) | A daily Airflow 3 DAG over the simulated days: a day landed, audited and published, then dbt built by Cosmos in watcher mode; a backfill, a broken delivery and its recovery, and a deadline on the wall clock | Airflow 3, Cosmos, dbt v2, DuckDB, polars |
+| 13 | [dbt-on-trino](https://github.com/jjabuk/dbt-on-trino) | The shop's page views per day as an incremental dbt model on Iceberg through Trino, one arrival day at a time: late events update earlier days and a rerun changes nothing, checked against polars over the files | dbt-core, Trino, Iceberg, Polaris, polars |
 
 Coming next:
 
@@ -53,7 +54,8 @@ through the checks a pipeline runs before a merge, with dbt v2. `dbt-sessions` b
 pyspark-on-sail's sessions, funnel and identity stitching again, as dbt v2 models, and counts
 returning visitors and conversion by person rather than by cookie. `airflow-cosmos` runs a
 small dbt project from Airflow, one simulated day per run, and replays the history by
-backfill, with a broken delivery on the way.
+backfill, with a broken delivery on the way. `dbt-on-trino` runs dbt on the
+lakehouse itself: an incremental merge into an Iceberg table through Trino.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
 its own Docker stack where it needs one, on ports that do not collide with the others, so they
