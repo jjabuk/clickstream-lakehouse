@@ -19,13 +19,20 @@ change).
 | 5 | [pyspark-to-garage](https://github.com/jjabuk/pyspark-to-garage) | One PySpark client on Sail and on Spark 4, the same answers; what a write leaves in Garage, as Parquet files and as an Iceberg table both engines share | PySpark, Sail, Spark 4, Iceberg, Polaris, Garage, DuckDB |
 | 6 | [pyspark-joins-and-skew](https://github.com/jjabuk/pyspark-joins-and-skew) | How Spark joins the clicks with the products, broadcast or sort-merge; the skew bots cause, found in Spark's event log and fixed four ways; exercises with checked answers | PySpark, Spark 4, DuckDB |
 | 7 | [pyspark-iceberg-maintenance](https://github.com/jjabuk/pyspark-iceberg-maintenance) | Daily files into bronze and silver with PySpark and `MERGE INTO`; late events, then compaction and snapshot expiry; which files a query opens, and schema and partition evolution | PySpark on Sail, Polaris, Garage, DuckDB |
+| 8 | [dbt-star-schema](https://github.com/jjabuk/dbt-star-schema) | The shop's orders, users and page views modelled into a Kimball star: grains, tests and enforced contracts, an accumulating snapshot of orders, SCD2 users from a dbt snapshot, and an incremental fact that late events still reach | dbt Core, DuckDB, polars |
 
 Coming next:
 
 - **Flink streaming**: processing the clickstream on its way, with sessions, watermarks and late
   events, and Flink CDC.
-- **Clickstream marts**: dbt models from bronze to marts, with tests and SCD2 history, and an
-  Airflow DAG that runs a day.
+- **Trino on Iceberg**: Trino, Sail and DuckDB reading one Iceberg table, the same snapshot and
+  the same answers.
+- **Airflow with Cosmos**: the dbt project of `dbt-star-schema` as an Airflow DAG, one day per
+  run, replayed by backfill.
+- **Incremental replay in CI**: slim builds deferred to `main`, and an incremental build replayed
+  day by day against a full one.
+- **Dashboards and a semantic layer**: Evidence on the star, and the metrics defined once in dbt
+  for BI tools such as Looker and Tableau.
 
 ## Where to start
 
@@ -39,8 +46,10 @@ in Garage, with Apache Polaris as the catalog. `pyspark-joins-and-skew` stays wi
 on Spark 4 and reads how it runs a join, from the plans and the event log, down to one
 overloaded task. `pyspark-iceberg-maintenance`
 loads the files into bronze and silver on the same kind of stack as `pyspark-to-garage`, keeps
-the tables healthy, and shows how their layout decides what a query reads.
+the tables healthy, and shows how their layout decides what a query reads. `dbt-star-schema`
+leaves Spark for SQL: dbt on DuckDB, with no server, models the shop into a star and keeps its
+history, built one day at a time as a daily job would.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
-its own Docker stack, on ports that do not collide with the others, so they can run side by
-side.
+its own Docker stack where it needs one, on ports that do not collide with the others, so they
+can run side by side.
