@@ -22,6 +22,7 @@ change).
 | 8 | [dbt-star-schema](https://github.com/jjabuk/dbt-star-schema) | The shop's orders, users and page views modelled into a Kimball star: grains, tests and enforced contracts, an accumulating snapshot of orders, SCD2 users from a dbt snapshot, and an incremental fact that late events still reach | dbt Core, DuckDB, polars |
 | 9 | [trino-on-iceberg](https://github.com/jjabuk/trino-on-iceberg) | Three engines on one set of Iceberg tables: Sail writes, Trino and DuckDB read and write; the same questions compared exactly, and where the answers differ (integer division, averages of decimals, dialects, time zones) | Trino, PySpark on Sail, DuckDB, Polaris, Garage, Harlequin |
 | 10 | [dbt-automation](https://github.com/jjabuk/dbt-automation) | A dbt project checked the way a team's pipeline would check it: dbt lint, dbt check, unit tests and contracts, a slim build of what a pull request changed deferred to production, and the incremental model replayed day by day against a full rebuild | dbt v2, DuckDB, GitHub Actions, polars |
+| 11 | [dbt-sessions](https://github.com/jjabuk/dbt-sessions) | The sessions, closed funnel, 7-day conversion and weekly returning visitors of the shop as dbt models, with a visitor's cookies stitched to one person; the first week equals pyspark-on-sail's sessions | dbt v2, DuckDB, polars |
 
 Coming next:
 
@@ -49,7 +50,9 @@ leaves Spark for SQL: dbt on DuckDB, with no server, models the shop into a star
 history, built one day at a time as a daily job would. `trino-on-iceberg` goes back to the
 lakehouse of `pyspark-iceberg-maintenance` and adds Trino and DuckDB to the same tables, to
 check how far the same SQL gives the same answers. `dbt-automation` takes a small dbt project
-through the checks a pipeline runs before a merge, with dbt v2.
+through the checks a pipeline runs before a merge, with dbt v2. `dbt-sessions` builds
+pyspark-on-sail's sessions, funnel and identity stitching again, as dbt v2 models, and counts
+returning visitors and conversion by person rather than by cookie.
 
 Each repository stands alone: it takes the generator as a package, pinned to a tag, and brings
 its own Docker stack where it needs one, on ports that do not collide with the others, so they
