@@ -13,7 +13,7 @@ change).
 | # | Repository | What it shows | Stack | Notebooks |
 |---|---|---|---|---|
 | 1 | [clickstream-gen](https://github.com/jjabuk/clickstream-gen) | The shop's data, one day at a time, dirty on purpose | Python, DuckDB | [01](https://jjabuk.github.io/clickstream-gen/01_one_dirty_day.html) |
-| 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB | — |
+| 2 | [iceberg-wap](https://github.com/jjabuk/iceberg-wap) | A daily file into an Iceberg table with write-audit-publish: a broken delivery never reaches `main` | PyIceberg, Lakekeeper, Garage, DuckDB | [01](https://jjabuk.github.io/iceberg-wap/01_write_audit_publish.html) |
 | 3 | [kafka-to-iceberg](https://github.com/jjabuk/kafka-to-iceberg) | A stream and a change log into Iceberg with Kafka Connect, each message once | Kafka, Schema Registry, Kafka Connect, Debezium, Iceberg Sink | — |
 | 4 | [pyspark-on-sail](https://github.com/jjabuk/pyspark-on-sail) | The clickstream cleaned and sessionized in the PySpark DataFrame API: duplicates, late events, bots, sessions, a closed funnel and identity stitching, each checked row for row against the same SQL | PySpark on Sail, DuckDB, polars | — |
 | 5 | [pyspark-to-garage](https://github.com/jjabuk/pyspark-to-garage) | One PySpark client on Sail and on Spark 4, the same answers; what a write leaves in Garage, as Parquet files and as an Iceberg table both engines share | PySpark, Sail, Spark 4, Iceberg, Polaris, Garage, DuckDB | — |
